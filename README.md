@@ -27,6 +27,10 @@ Open **http://localhost:8004/docs** → try `POST /match`:
 ```
 or a saved problem: `{ "problem_ref": "PROB-NT-02", "top_n": 5 }`.
 
+> ⚠️ Pass **only one** of `problem_ref` / `problem_statement` (the Swagger default fills both with `"string"` — delete the one you're not using).
+
+**Ready-made test cases:** see [docs/TEST_CASES.md](docs/TEST_CASES.md).
+
 ## Two ways the platform calls matchmaking
 - **Supabase RPC** (saved problems, no server): `POST {SUPABASE_URL}/rest/v1/rpc/match_papers_by_problem`
 - **This service** (free-text + AI "why it fits"): `POST :8004/match`
